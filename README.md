@@ -16,12 +16,13 @@ Evaluación en las **500 imágenes de prueba** de DeepPCB (3.140 defectos), que 
 
 | Método | Precisión | Recall | F1 | Tiempo por imagen (CPU) |
 |---|---|---|---|---|
-| Comparación con plantilla (solo ubicación) | 80,1 % | 69,4 % | 74,4 % | 2 ms |
-| **YOLO (ubicación + tipo de defecto)** | **92,5 %** | **93,5 %** | **93,0 %** | 85 ms |
+| Comparación con plantilla (solo ubicación) | 80,1 % | 69,4 % | 74,4 % | 3 ms |
+| **YOLO (ubicación + tipo de defecto)** | **94,2 %** | **95,2 %** | **94,7 %** | ~0,1 s |
 
-- **mAP@0,5 en prueba: 95,3 %.**
-- El modelo encuentra **2.937 de los 3.140 defectos** y además dice de qué tipo es cada uno. El método clásico encuentra 2.180, sin saber qué son.
-- Con plantilla se dejan pasar **960 defectos**. Con YOLO, **203**.
+- **mAP@0,5 en prueba: 97,0 %** (mAP@0,5:0,95: 75,8 %).
+- El modelo encuentra **2.988 de los 3.140 defectos** y además dice de qué tipo es cada uno. El método clásico encuentra 2.180, sin saber qué son.
+- Con plantilla se dejan pasar **960 defectos**. Con YOLO, **152**.
+- En GPU, el modelo analiza cada imagen en unos 16 ms.
 
 ![Comparación](docs/comparacion.jpg)
 
@@ -29,20 +30,22 @@ Evaluación en las **500 imágenes de prueba** de DeepPCB (3.140 defectos), que 
 
 | Defecto | Precisión | Recall | F1 |
 |---|---|---|---|
-| Circuito abierto | 95,7 % | 94,7 % | 95,2 % |
-| Cortocircuito | 82,7 % | 83,9 % | 83,3 % |
-| Mordida de ratón | 94,6 % | 95,4 % | 95,0 % |
-| Espuela | 94,9 % | 92,1 % | 93,5 % |
-| Cobre espurio | 96,8 % | 96,8 % | 96,8 % |
-| Poro | 89,5 % | 97,7 % | 93,4 % |
+| Circuito abierto | 98,6 % | 95,8 % | 97,2 % |
+| Cortocircuito | 92,7 % | 90,2 % | 91,4 % |
+| Mordida de ratón | 97,7 % | 95,9 % | 96,8 % |
+| Espuela | 97,0 % | 93,4 % | 95,1 % |
+| Cobre espurio | 97,2 % | 96,6 % | 96,9 % |
+| Poro | 82,0 % | 98,9 % | 89,7 % |
 
-El cortocircuito es el defecto más difícil, porque a menudo se confunde con cobre espurio o espuela. La [matriz de confusión](docs/matriz_confusion_prueba.png) muestra estos cruces.
+- El **cortocircuito** es el defecto más difícil de encontrar.
+- En **poros** el modelo casi no deja pasar ninguno (98,9 %), pero da más falsas alarmas.
+- La [matriz de confusión](docs/matriz_confusion_prueba.png) y la [curva precisión-recall](docs/curva_precision_recall.png) muestran el detalle.
 
 **Cómo se obtuvieron:**
-- El umbral de confianza (0,4) se eligió con el conjunto de validación, maximizando F1, nunca con el de prueba.
-- Estos resultados salen de un **entrenamiento corto: 15 épocas en CPU**, cerca de 1 hora y 40 minutos. Ver [curvas de entrenamiento](docs/curvas_entrenamiento.png).
-- Con 100 épocas en GPU (notebook de Colab incluido) se espera mejorar, sobre todo en cortocircuitos.
-- Los autores de DeepPCB reportan un F1 de 98,2 % con su propio modelo.
+- **Entrenamiento:** 100 épocas en una GPU Tesla T4 de Google Colab (unos 25 minutos), con el notebook incluido.
+- **Umbral de confianza (0,5):** se eligió con el conjunto de validación, maximizando F1, nunca con el de prueba.
+- **Primera versión:** se entrenó 15 épocas en CPU y obtuvo un F1 de 93,0 %. Con el entrenamiento completo en GPU, el cortocircuito pasó de 83,3 % a 91,4 %.
+- **Referencia:** los autores de DeepPCB reportan un F1 de 98,2 % con su propio modelo.
 
 ## Cómo funciona
 
