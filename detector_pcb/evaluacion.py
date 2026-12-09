@@ -13,7 +13,7 @@ from .metricas import Resultado, emparejar
 from .plantilla import detectar_por_plantilla
 
 
-def evaluar(pcbdata: Path, modelo=None, confianza_min: float = 0.4) -> dict:
+def evaluar(pcbdata: Path, modelo=None, confianza_min: float = 0.5) -> dict:
     """Mide ambos métodos con el criterio de DeepPCB (IoU > 0,33).
 
     - YOLO se evalúa por ubicación Y tipo de defecto.

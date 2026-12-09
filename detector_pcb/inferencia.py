@@ -27,7 +27,7 @@ def cargar_modelo(ruta_pesos: str | Path):
     return YOLO(str(ruta_pesos))
 
 
-def detectar(modelo, imagen: np.ndarray, confianza_min: float = 0.4) -> list[tuple]:
+def detectar(modelo, imagen: np.ndarray, confianza_min: float = 0.5) -> list[tuple]:
     """Devuelve [(x1, y1, x2, y2, clase, confianza), ...] para una imagen."""
     if imagen.ndim == 2:
         imagen = cv2.cvtColor(imagen, cv2.COLOR_GRAY2BGR)
@@ -56,7 +56,7 @@ def dibujar(imagen: np.ndarray, detecciones: list[tuple]) -> np.ndarray:
     return lienzo
 
 
-def procesar_carpeta(modelo, entrada: Path, salida: Path, confianza_min: float = 0.4) -> Path:
+def procesar_carpeta(modelo, entrada: Path, salida: Path, confianza_min: float = 0.5) -> Path:
     """Analiza todas las imágenes de una carpeta.
 
     Guarda cada imagen con los defectos marcados y un informe CSV con una

@@ -84,7 +84,7 @@ def main(argv=None):
     s = sub.add_parser("evaluar", help="compara YOLO con el método por plantilla")
     s.add_argument("--pesos", default=PESOS_POR_DEFECTO)
     s.add_argument("--deeppcb", default=DIR_DEEPPCB)
-    s.add_argument("--confianza", type=float, default=0.4)
+    s.add_argument("--confianza", type=float, default=0.5)
     s.add_argument("--solo-plantilla", action="store_true")
     s.add_argument("--guardar", help="ruta .md donde guardar la tabla de resultados")
     s.set_defaults(func=cmd_evaluar)
@@ -93,7 +93,7 @@ def main(argv=None):
     s.add_argument("entrada")
     s.add_argument("--pesos", default=PESOS_POR_DEFECTO)
     s.add_argument("-o", "--salida", default="resultados")
-    s.add_argument("--confianza", type=float, default=0.4)
+    s.add_argument("--confianza", type=float, default=0.5)
     s.set_defaults(func=cmd_detectar)
 
     a = p.parse_args(argv)
