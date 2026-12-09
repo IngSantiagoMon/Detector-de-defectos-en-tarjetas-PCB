@@ -1,14 +1,14 @@
 | Método | Precisión | Recall | F1 | Tiempo por imagen (CPU) |
 |---|---|---|---|---|
-| Comparación con plantilla (solo ubicación) | 80.1% | 69.4% | 74.4% | 2 ms |
-| YOLO (solo ubicación) | 93.4% | 94.4% | 93.9% | 85 ms |
-| YOLO (ubicación + tipo de defecto) | 92.5% | 93.5% | 93.0% | 85 ms |
+| Comparación con plantilla (solo ubicación) | 80.1% | 69.4% | 74.4% | 4 ms |
+| YOLO (solo ubicación) | 94.8% | 95.8% | 95.3% | 121 ms |
+| YOLO (ubicación + tipo de defecto) | 94.2% | 95.2% | 94.7% | 121 ms |
 
 | Defecto | Precisión | Recall | F1 |
 |---|---|---|---|
-| Circuito abierto | 95.7% | 94.7% | 95.2% |
-| Cortocircuito | 82.7% | 83.9% | 83.3% |
-| Mordida de ratón | 94.6% | 95.4% | 95.0% |
-| Espuela | 94.9% | 92.1% | 93.5% |
-| Cobre espurio | 96.8% | 96.8% | 96.8% |
-| Poro | 89.5% | 97.7% | 93.4% |
+| Circuito abierto | 98.6% | 95.8% | 97.2% |
+| Cortocircuito | 92.7% | 90.2% | 91.4% |
+| Mordida de ratón | 97.7% | 95.9% | 96.8% |
+| Espuela | 97.0% | 93.4% | 95.1% |
+| Cobre espurio | 97.2% | 96.6% | 96.9% |
+| Poro | 82.0% | 98.9% | 89.7% |
