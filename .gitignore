@@ -1,0 +1,14 @@
+# Datos descargados (DeepPCB se descarga con: python -m detector_pcb preparar)
+datos/
+runs/
+resultados/
+
+# Pesos base que descarga ultralytics
+yolo*.pt
+
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+.env
